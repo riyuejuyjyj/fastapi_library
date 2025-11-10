@@ -217,3 +217,52 @@ async def init_db():
 ```
 
 这样就创建成功了！
+
+### 7.使用alembic实现方便的数据库连接
+
+```she
+uv add alembic
+alembic --help
+```
+
+安装好以后
+
+```she
+alembic init -t async migrations
+```
+
+可以看到在当前目录下生产了一个migrations文件夹
+
+进入migrations文件夹，在env.py中添加以下代码和一些修改·
+
+```python
+from src.auth.models import User
+from src.books.models import Book
+from sqlmodel import SQLModel
+from src.config import Config
+
+# 修改数据库连接为我们自己的连接
+config.set_main_option("sqlalchemy.url", Config.DATABASE_URL)
+
+# 修改metadata
+target_metadata = SQLModel.metadata
+```
+
+其实这里倒入了我们的模型和一些依赖
+
+然后再在命令行运行
+
+```shell
+alembic revision --autogenerate -m "init"
+```
+
+便可以看到在migrations/version下有生产一个python文件
+
+
+
+接着
+
+```she
+alembic upgradec head
+```
+

@@ -31,6 +31,7 @@ async def init_db():
 
         # 从书籍模型模块导入 Book 类
         from src.books.models import Book
+        from src.auth.models import User
 
         # 使用连接同步运行数据库表创建操作
         # SQLModel.metadata.create_all 会根据模型定义创建所有表
